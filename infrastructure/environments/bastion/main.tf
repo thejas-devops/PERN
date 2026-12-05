@@ -39,7 +39,7 @@ module "bastion" {
   project_name = "mern"
   instance_type = "t3.micro"
 
-  public_subnet_id = data.terraform_remote_state.network.outputs.public_subnet_ids[0]
+  public_subnet_id = data.terraform_remote_state.network.outputs.public_subnets[0]
 
   security_group_id = data.terraform_remote_state.security.outputs.bastion_security_group_id
 }
