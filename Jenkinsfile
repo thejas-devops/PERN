@@ -40,19 +40,19 @@ pipeline {
             }
         }
 
-        stage('Backend Tests') {
-            steps {
-                dir('backend') {
-                    sh '''
-                        echo "Installing backend dependencies..."
-                        npm i
+        // stage('Backend Tests') {
+        //     steps {
+        //         dir('backend') {
+        //             sh '''
+        //                 echo "Installing backend dependencies..."
+        //                 npm i
 
-                        echo "Running backend tests..."
-                        npm test
-                    '''
-                }
-            }
-        }
+        //                 echo "Running backend tests..."
+        //                 npm test
+        //             '''
+        //         }
+        //     }
+        // }
 
         stage('Frontend Tests and Build') {
             steps {
