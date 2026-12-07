@@ -45,7 +45,7 @@ pipeline {
                 dir('backend') {
                     sh '''
                         echo "Installing backend dependencies..."
-                        npm ci
+                        npm i
 
                         echo "Running backend tests..."
                         npm test
