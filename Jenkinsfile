@@ -29,10 +29,10 @@ pipeline {
                 checkout scm
 
                 script {
-                    env.IMAGE_TAG = '''${sh(
+                    env.IMAGE_TAG = "${sh(
                         script: 'git rev-parse --short=12 HEAD',
                         returnStdout: true
-                    ).trim()}-${env.BUILD_NUMBER}'''
+                    ).trim()}-${env.BUILD_NUMBER}"
 
                     echo "Git branch: ${env.BRANCH_NAME ?: 'develop'}"
                     echo "Image tag: ${env.IMAGE_TAG}"
