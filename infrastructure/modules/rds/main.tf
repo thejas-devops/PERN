@@ -34,7 +34,7 @@ resource "aws_db_instance" "this" {
   publicly_accessible = false
 
   multi_az                = var.multi_az
-  backup_retention_period = 7
+  backup_retention_period = 0
   backup_window           = "18:00-19:00"
   maintenance_window      = "Mon:19:00-Mon:20:00"
 
