@@ -14,7 +14,7 @@ module "rds" {
 
   project_name      = "mern"
   environment       = var.environment
-  engine_version    = "16.4"
+  engine_version    = "16.16"
   instance_class    = "db.t3.micro"
   database_name     = "shackpulse"
   database_username = "shackpulse_admin"
