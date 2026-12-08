@@ -5,7 +5,7 @@ kind: Kustomization
 namespace: mern-dev
 
 resources:
-  - ../../jobs/db-migration.yaml
+  - db-migration.yaml
 
 images:
   - name: mern-backend
