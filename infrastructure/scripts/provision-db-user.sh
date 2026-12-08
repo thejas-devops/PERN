@@ -22,6 +22,8 @@ MASTER_PASSWORD="$(jq -r '.password' <<< "$MASTER_SECRET")"
 
 APP_PASSWORD="$(openssl rand -hex 32)"
 
+JWT_SECRET="$(openssl rand -hex 64)"
+
 export PGPASSWORD="$MASTER_PASSWORD"
 
 psql \
@@ -61,13 +63,15 @@ SECRET_JSON="$(jq -n \
   --arg host "$DB_HOST" \
   --arg port "$DB_PORT" \
   --arg database "$DB_NAME" \
+  --arg jwt "$JWT_SECRET" \
   '{
     DB_USER: $username,
     DB_PASSWORD: $password,
     DB_HOST: $host,
     DB_PORT: $port,
     DB_NAME: $database,
-    DB_SSL: "true"
+    DB_SSL: "true",
+    JWT_SECRET: $jwt,
   }')"
 
 if aws secretsmanager describe-secret \
@@ -85,6 +89,6 @@ else
     --secret-string "$SECRET_JSON" >/dev/null
 fi
 
-unset APP_PASSWORD SECRET_JSON
+unset APP_PASSWORD JWT_SECRET SECRET_JSON
 
 echo "Application database user provisioned successfully."
