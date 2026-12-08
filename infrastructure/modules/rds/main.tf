@@ -24,6 +24,7 @@ resource "aws_db_instance" "this" {
 
   db_name  = var.database_name
   username = var.database_username
+
   manage_master_user_password = true
 
   port                   = 5432
@@ -39,8 +40,9 @@ resource "aws_db_instance" "this" {
 
   auto_minor_version_upgrade = true
   deletion_protection        = var.deletion_protection
-  skip_final_snapshot        = false
-  final_snapshot_identifier  = "${var.project_name}-${var.environment}-final"
+
+  skip_final_snapshot       = false
+  final_snapshot_identifier = "${var.project_name}-${var.environment}-final"
 
   copy_tags_to_snapshot = true
 

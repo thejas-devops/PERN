@@ -9,12 +9,12 @@ variable "environment" {
 }
 
 variable "db_security_group_id" {
-  type        = string
-  description = "Existing RDS security group ID"
+  type    = string
+  default = "sg-0952ecf6663cffadd"
 }
 
 variable "eks_application_security_group_id" {
-  description = "EKS application security group allowed to access PostgreSQL"
-  type        = string
-  default     = null
+  type    = string
+  default = null
 }
+
