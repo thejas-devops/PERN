@@ -1,0 +1,45 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mern-db-migration
+spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 600
+  ttlSecondsAfterFinished: 86400
+
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+
+      containers:
+        - name: db-migration
+          image: mern-backend
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - npm
+            - run
+            - migrate
+
+          envFrom:
+            - configMapRef:
+                name: mern-app-config
+            - secretRef:
+                name: mern-app-secrets
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
