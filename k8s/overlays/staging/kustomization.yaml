@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mern-staging
+
+resources:
+  - ../../base
+
+replicas:
+  - name: mern-backend
+    count: 2
+  - name: mern-frontend
+    count: 2
+
+images:
+  - name: mern-backend
+    newName: 968267516716.dkr.ecr.ap-south-1.amazonaws.com/mern-backend
+
+  - name: mern-frontend
+    newName: 968267516716.dkr.ecr.ap-south-1.amazonaws.com/mern-frontend
+
+configMapGenerator:
+  - name: mern-app-config
+    literals:
+      - NODE_ENV=production
+      - APP_ENV=staging
+      - PORT=8080
+      - LOG_LEVEL=info
+      - MIGRATE_ON_START=false
+      - SEED_ON_START=false
