@@ -26,3 +26,17 @@ module "rds" {
   multi_az           = false
   deletion_protection = true
 }
+
+
+resource "aws_vpc_security_group_ingress_rule" "postgres_from_eks" {
+  count = var.eks_application_security_group_id == null ? 0 : 1
+
+  security_group_id            = var.db_security_group_id
+  referenced_security_group_id = var.eks_application_security_group_id
+
+  ip_protocol = "tcp"
+  from_port   = 5432
+  to_port     = 5432
+
+  description = "PostgreSQL access from EKS application workloads"
+}
