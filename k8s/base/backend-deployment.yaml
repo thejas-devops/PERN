@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: 968267516716.dkr.ecr.ap-south-1.amazonaws.com/mern-backend:PLACEHOLDER
+          image: mern-backend
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
